@@ -363,12 +363,39 @@ body {
 }
 
 /* NAV LINKS */
-.nav-link {
+/* .nav-link {
     transition: 0.2s;
 }
 
 .nav-link:hover {
+    text-decoration: underline white 2px;
     opacity: 0.8;
+} */
+
+.nav-link {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* Underline */
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 2px;
+    background: white;
+    transition: width 0.3s ease;
+}
+
+/* Hover */
+.nav-link:hover {
+    opacity: 0.8;
+}
+
+.nav-link:hover::after {
+    width: 100%;
 }
 
 .reveal {

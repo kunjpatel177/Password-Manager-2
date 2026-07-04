@@ -10,7 +10,6 @@ function getRealIP(req) {
         ip = "127.0.0.1"
         return ip;
     }
-        
 
     if (ip.startsWith("::ffff:")) {
         ip = ip.replace("::ffff:", "");
