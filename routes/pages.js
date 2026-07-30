@@ -48,7 +48,8 @@ router.get("/dashboard", isAuth, async (req, res) => {
     const credentials = credentialsRaw.map(cred => ({
         ...cred._doc,
         fields: cred.fields.map(field =>
-            ["password", "otp", "code"].includes(field.type)
+            // ["password", "otp", "code"].includes(field.type)
+            ["text", "password", "otp", "code"].includes(field.type)
                 ? { ...field._doc, value: decrypt(field.value, key) }
                 : field
         )

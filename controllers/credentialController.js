@@ -12,6 +12,7 @@ const User = require("../models/User");
 module.exports.addCredential = async (req, res) => {
     try {
         const { service, fields } = req.body;
+        console.log(fields)
 
         if (!service || !fields || !Array.isArray(fields)) {
             return res.status(400).json({
@@ -23,7 +24,8 @@ module.exports.addCredential = async (req, res) => {
         const key = Buffer.from(req.session.encryptionKey, "hex");
 
         const encryptedFields = fields.map(field => {
-            if (["password", "otp", "code"].includes(field.type)) {
+            // if (["password", "otp", "code"].includes(field.type)) {
+            if (["text", "password", "otp", "code"].includes(field.type)) {
                 return {
                     ...field,
                     value: encrypt(field.value, key)
@@ -71,7 +73,8 @@ module.exports.getEditPage = async (req, res) => {
 
         const decryptedFields = cred.fields.map(field => {
 
-            if (["password", "otp", "code"].includes(field.type)) {
+            // if (["password", "otp", "code"].includes(field.type)) {
+            if (["text", "password", "otp", "code"].includes(field.type)) {
                 return {
                     ...field._doc,
                     value: decrypt(field.value, key)
@@ -121,7 +124,8 @@ module.exports.updateCredential = async (req, res) => {
 
         const encryptedFields = fields.map(field => {
 
-            if (["password", "otp", "code"].includes(field.type)) {
+            // if (["password", "otp", "code"].includes(field.type)) {
+            if (["text", "password", "otp", "code"].includes(field.type)) {
                 return {
                     ...field,
                     value: encrypt(field.value, key)
@@ -273,7 +277,8 @@ module.exports.exportPDF = async (req, res) => {
 
                 let value = field.value;
 
-                if (["password", "otp", "code"].includes(field.type)) {
+                // if (["password", "otp", "code"].includes(field.type)) {
+                if (["text", "password", "otp", "code"].includes(field.type)) {
                     value = decrypt(field.value, key);
                 }
 
